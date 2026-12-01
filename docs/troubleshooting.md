@@ -272,14 +272,16 @@ import { createLogger } from 'logan-logger/node';
 
 **Error: "Module not found"**
 
-**Use JSR import:**
-```typescript
-// ✅ For Deno
-import { createLogger } from "@logan/logger";
+In Deno, use the versioned JSR root directly:
 
-// ❌ npm import won't work in Deno
-import { createLogger } from "logan-logger";
+```typescript
+import { createLogger } from 'jsr:@logan/logger@2';
 ```
+
+If you use npm through Deno, the equivalent 2.x Deno entry is
+`npm:logan-logger@2/deno`. The npm Deno entry and first-class Deno runtime
+support are deprecated. Their removal is targeted for October 2027 in the next
+major release. See the [migration guide](./runtimes.md#deno).
 
 ### 📦 Bundle Size Issues
 
@@ -504,7 +506,6 @@ rm -rf dist node_modules/.vite
 // If auto-detection fails, use specific imports
 import { createLogger } from 'logan-logger/node';     // Node.js
 import { createLogger } from 'logan-logger/browser';  // Browser
-import { createLogger } from 'logan-logger/deno';     // Deno
 import { createLogger } from 'logan-logger/bun';      // Bun
 ```
 

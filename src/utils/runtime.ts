@@ -150,6 +150,7 @@ export function isBrowser(): boolean {
 
 /**
  * Check if the current runtime is Deno.
+ * @deprecated First-class Deno support and this helper are targeted for removal in the next major release in October 2027.
  * @returns True if running in Deno
  */
 export function isDeno(): boolean {
