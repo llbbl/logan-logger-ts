@@ -1,8 +1,8 @@
 # Runtimes and entry points
 
-The main entry detects the runtime and picks an implementation for you. The
-subpath entries skip the detection, which gives a smaller bundle and a type
-surface that reflects what is actually available there.
+The main, Node.js, Bun and Deno entries share a logger factory that detects
+the host. The browser entry creates a `BrowserLogger` directly. Each entry
+exposes its own set of classes and utilities.
 
 | Runtime | Import | Implementation | Notes |
 |---|---|---|---|
@@ -11,7 +11,7 @@ surface that reflects what is actually available there.
 | Node.js 22.12+ | `logan-logger/node` | `NodeLogger` | File transport, Morgan integration |
 | Bun | `logan-logger/bun` | `NodeLogger` | Same as Node |
 | Browser | `logan-logger/browser` | `BrowserLogger` | CSS styling, performance marks, grouping |
-| Deno | `jsr:@logan/logger` | `BrowserLogger` | Terminal console and custom transports; no built-in file transport |
+| Deno (deprecated) | `jsr:@logan/logger@2` | `BrowserLogger` | Terminal console and custom transports |
 | WebWorker | `logan-logger/browser` | `BrowserLogger` | Console and custom transports |
 
 Use named imports throughout. **There is no default export** on any entry point.
@@ -78,8 +78,16 @@ transport instances.
 
 ## Deno
 
+The npm entry point `logan-logger/deno`, the `isDeno()` helper and first-class
+Deno runtime support are deprecated in 2.x. We plan to remove them in the next
+major release, targeted for October 2027. We will continue publishing
+`@logan/logger` on JSR.
+
+To keep the current Deno behavior, pin `logan-logger@2` on npm or use the
+versioned JSR root directly:
+
 ```ts
-import { createLogger } from 'jsr:@logan/logger';
+import { createLogger } from 'jsr:@logan/logger@2';
 
 createLogger({ colorize: true }).info('Deno application started');
 ```
@@ -93,6 +101,30 @@ formatting: coloured text uses ANSI, and JSON and uncoloured text have no browse
 CSS arguments. Format, timestamp and destination settings are honoured, including
 empty or custom destination lists. The built-in file transport remains available
 only through the Node and Bun entries.
+
+### Moving a Deno application to Node.js
+
+```ts
+import { createLogger } from 'logan-logger/node';
+
+const logger = createLogger();
+```
+
+On Node.js the factory selects `NodeLogger`, and the Node entry registers the
+optional file transport. Changing only the import inside a Deno process still
+selects `BrowserLogger` in 2.x. Future majors may no longer work on Deno.
+
+If you imported utilities or browser classes from `logan-logger/deno`, move
+those imports to the root or browser entry as appropriate:
+
+```ts
+import { detectRuntime, safeStringify } from 'logan-logger';
+import { BrowserLogger, ConsoleGroupLogger, PerformanceLogger } from 'logan-logger/browser';
+```
+
+When moving to Node.js, update log filters and dashboards that match the
+`deno` runtime label to match `node`. Review TypeScript branches that test
+`runtime.name === 'deno'` or call `isDeno()` before upgrading to the next major.
 
 ## Bun
 

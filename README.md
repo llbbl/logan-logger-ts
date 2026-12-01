@@ -68,9 +68,22 @@ Use named imports. There is no default export.
 | Node.js 22.12+ | `logan-logger/node` | Adds the file transport and Morgan integration |
 | Bun | `logan-logger/bun` | Same as Node |
 | Browser / WebWorker | `logan-logger/browser` | CSS-styled console, performance marks, grouping |
-| Deno | `jsr:@logan/logger` | Console; native implementation planned |
+| Deno (deprecated) | `jsr:@logan/logger@2` | Terminal console and custom transports |
 
-Details and examples: [docs/runtimes.md](./docs/runtimes.md).
+**Deno deprecation.** The npm entry point `logan-logger/deno` and first-class
+Deno runtime support are deprecated in 2.x. We plan to remove both in the
+next major release, targeted for October 2027. If your application needs the
+current Deno behavior, pin `logan-logger@2` on npm or `jsr:@logan/logger@2`
+on JSR. We will continue publishing `@logan/logger` on JSR.
+
+When moving your application to Node.js, use the Node entry point:
+
+```ts
+import { createLogger } from 'logan-logger/node';
+```
+
+See the [Deno migration guide](https://github.com/llbbl/logan-logger-ts/blob/main/docs/runtimes.md#deno) for other named imports
+and runtime-specific changes.
 
 ## Configuring
 

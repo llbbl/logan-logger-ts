@@ -1,5 +1,8 @@
-// Deno-specific exports
-// Import this module when running in Deno environments
+/**
+ * The Deno entry point and first-class Deno support are deprecated in 2.x.
+ * Removal is targeted for October 2027 in the next major release.
+ * @module
+ */
 
 export { createLogger, createLoggerForEnvironment } from './core/factory.ts';
 
